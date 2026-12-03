@@ -10,6 +10,18 @@ Training     ShuffleMergeSpectral/train/   1600 files   61,018,246 candidates
 Validation   ShuffleMergeSpectral/val/     1600 files    3,813,763 candidates
   141 samples mixed (ttbar, DY, W+jets, QCD, H->tautau, Z'->ee, W'->taunu).
   tau : e : mu : jet = 1 : 1 : 1 : 1, flat in pT (20-1000 GeV) and |eta| (< 2.5) for each class.
+  Training candidates per sample group:
+    TT          TTtoLNu2Q, TTto2L2Nu      e, mu, tau, jet      38,292,758
+    DY_tautau   DYto2Tau_M-*              tau (+ e, mu, jet)    7,512,776
+    QCD         QCD_PT-*, QCD-4Jets_HT-*  jets                  3,555,882
+    Higgs       GluGluH, VBFH -> tautau   genuine tau_h         3,306,850
+    DY_mumu     DYto2Mu-*                 muons (+ jets)        2,845,247
+    TT_had      TTto4Q                    jets                  1,850,357
+    DY_ee       DYto2E-*                  electrons (+ jets)    1,752,662
+    W           WtoLNu-4Jets_*            e, mu, tau, jet       1,674,272
+    Wprime_tau  WprimetoTauNu_*           genuine tau_h           219,945
+    Zprime_e    ZprimeTo2E_*              electrons                 7,497
+    per class: tau 15,181,890 | e 15,257,637 | mu 15,295,983 | jet 15,282,736
 
 Evaluation   Evaluation/<sample>/          1321 files   14.2 M candidates
   Natural spectra, all HPS taus with 20 < pT < 1000 GeV, |eta| < 2.3, decay modes 0, 1, 10, 11.
@@ -29,6 +41,45 @@ mu-tau_h data/MC dataset (for domain adaptation, built as in the paper, Sec. 5.3
   /eos/cms/store/group/phys_tau/ppalit/Run3_samples/MuTau_adversarial_v3/   (recommended)
   Each: root/ and tfrecords/, split trainval / evaluate. Columns: adv_weight (weight of simulated taus), dataset_id:
   0 data, 1 DY->tautau, 2 ttbar tau_h, 3 DY->mumu (mu->tau_h), 4 ttbar jet->tau_h, 5 W+jets, 6 QCD (v1: 3 W+jets, 4 QCD, 5 ttbar jets, 6 DY->mumu)
+
+Selection (v3), following the table in Sec. 5.3 of the paper
+                    | Paper (Run 2, 2018)                            | Run 3 v3 (2024)
+  ------------------+------------------------------------------------+------------------------------------------
+  Trigger           | single muon, 24 GeV                            | HLT_IsoMu24
+  Muon              | pT > 25 GeV, |eta| < 2.1, medium ID,           | same
+                    | relative isolation < 0.15,                     |
+                    | |dz| < 0.2 cm, |dxy| < 0.045 cm,               |
+                    | mT(mu, MET) < 30 GeV                           |
+  tau_h             | pT > 20 GeV (Run 2 dataset: pT > 30),          | pT > 30 GeV, rest same
+                    | |eta| < 2.3, |dz| < 0.2 cm,                    |
+                    | 1 or 3 prongs (decay modes 0, 1, 10, 11)       |
+  DeepTau           | v2.1: D_jet > 0.9, D_e VVLoose, D_mu Tight     | v2.5: D_jet Medium, D_e VVLoose, D_mu Tight
+  Pair              | opposite charge, DR(mu, tau_h) > 0.5           | same
+  Lepton veto       | extra loosely identified electrons and muons   | no other muon or electron with pT > 10 GeV
+                    |                                                | (iso < 0.3) and no mu+mu- pair; definitions
+                    |                                                | as in the TauMLTools MuTau selector (Run 2)
+  Fakes from QCD    | tau_h cuts only (more simulated events),       | same
+  and DY -> mu mu   | pT reweighted to the nominal-selection yields  |
+  Data              | 2018, 13 TeV                                   | 2024 C-I, 13.6 TeV, 110 fb-1
+
+How the v3 mix was made
+  Proportions: fixed to the Run 2 ones (Training/interface/DataMixer.h, 50/36/2/5/5/1/1 per 100 taus). With these the simulated part
+    has 76 % genuine tau_h, the purity quoted in the paper. Size: the Run 2 size (187,500); every pool is large enough.
+  Weights (adv_weight): each simulated process is weighted in tau_h pT (15 bins, as in Run 2) to its 2024 prediction
+    (cross section x 110 fb-1, pileup and muon ID / isolation / trigger scale factors). DY -> tau tau instead takes its pT
+    shape from data (data minus the other processes), the role of the embedded sample in Run 2. Negative-weight events
+    dropped; weights capped at 5 (DY -> tau tau up to 13).
+  QCD and DY -> mu mu (mu -> tau_h): looser selection on the training ntuples, scaled to the expected nominal yields.
+                                   | dataset_id | trainval | evaluate |   total
+    data                           |     0      |   56,250 |   37,500 |  93,750
+    DY -> tau tau   (genuine tau_h)|     1      |   40,500 |   27,000 |  67,500
+    ttbar           (genuine tau_h)|     2      |    2,250 |    1,500 |   3,750
+    DY -> mu mu     (mu -> tau_h)  |     3      |    1,125 |      750 |   1,875
+    ttbar           (jet -> tau_h) |     4      |    1,125 |      750 |   1,875
+    W + jets        (jet -> tau_h) |     5      |    5,625 |    3,750 |   9,375
+    QCD             (jet -> tau_h) |     6      |    5,625 |    3,750 |   9,375
+    total                          |            |  112,500 |   75,000 | 187,500
+    (ROOT files; the tfrecords have ~0.15 % fewer simulated taus, from the tau_h |dz| < 0.2 cut)
 
 Comparison of the versions with Run 2
                          | v1                  | v2                 | v3 (recommended)       | Run 2 (2018)
