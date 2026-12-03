@@ -1,5 +1,7 @@
 TauT Run 3 (2024) samples
 =========================
+Reference ('the paper' below): CMS Collaboration, DeepTau v2.5 tau identification, arXiv:2511.05468
+  (the mu-tau_h data/MC (adversarial) dataset follows its Sec. 5.3 and the Run 2 (2018) adversarial dataset of DeepTau v2.5)
 Location : /eos/cms/store/group/phys_tau/ppalit/Run3_samples/   (readable by any CERN account)
 xrootd   : root://eoscms.cern.ch//eos/cms/store/group/phys_tau/ppalit/Run3_samples/
 MC       : RunIII2024Summer24MiniAODv6, 13.6 TeV, TauTuple format (tree "taus", one entry per tau candidate)
@@ -21,3 +23,51 @@ Other
   ShuffleMergeSpectral/test/      held-out part of the training mix (11,447,536), only for overfitting checks
   ShuffleMergeSpectral/hashes/    which sample each candidate came from (dataset_id, dataset_group_id)
   ShuffleMergeSpectral/entries/   number of candidates per file
+
+mu-tau_h data/MC (adversarial) dataset - PRELIMINARY v1
+  MuTau_adversarial_v1/root/        adv_dataset_run3_{trainval,evaluate}.root   (tree "taus", TauTuple format)
+  MuTau_adversarial_v1/tfrecords/   <trainval|evaluate>/<process>/{data.tfrecord,cfg.yaml}   (TauT format, |tau dz| < 0.2)
+  2024 data (Muon0/1 C-I, golden JSON) + MC in the DeepTau v2.5 mu-tau_h control region, 116,293 candidates,
+  split 60/40: trainval 69,776, evaluate 46,517. Per-candidate columns: dataset_id (0 data, 1 DY tau_h, 2 tt tau_h,
+  3 W jet->tau_h, 4 QCD jet->tau_h, 5 tt jet->tau_h, 6 DY mu->tau_h), adv_weight (MC pT weight to the 2024 prediction).
+  NOTE: ids 3-6 are NOT in the Run 2 DataMixer.h order (Run 2: 3 DY mu, 4 tt jets, 5 W jets, 6 QCD).
+    data 58,146 | DY tau_h 39,730 | tt tau_h 3,274 | W jets 7,690 | QCD jets 5,124 | tt jets 1,053 | DY mu 1,276
+  Use only to set up the pipeline. Known issues fixed in v2/v3 (below): QCD pT shape (data minus MC, too few
+  low-pT QCD), negative MC weights kept, weights not capped, smaller than Run 2 (187,500), mix fractions not exactly
+  the Run 2 ones (50/36/2/5/5/1/1).
+
+mu-tau_h data/MC (adversarial) dataset - v2 and v3 (same layout as v1: MuTau_adversarial_<v2|v3>/{root,tfrecords})
+  187,500 candidates (Run 2 size), split 60/40: trainval 112,500, evaluate 75,000. Mix per 100 fixed to Run 2:
+    data 50 | DY tau_h 36 | tt tau_h 2 | W jets 5 | QCD jets 5 | tt jets 1 | DY mu 1   -> genuine tau_h purity of the MC part 76 %
+  dataset_id in the Run 2 DataMixer.h order: 0 data, 1 DY tau_h, 2 tt tau_h, 3 DY mu->tau_h, 4 tt jet->tau_h, 5 W jet->tau_h, 6 QCD jet->tau_h.
+  QCD from a looser selection (QCD-4Jets_HT simulation) scaled to the expected yield (DeepTau v2.5 paper); W from 2 samples;
+  negative-weight MC dropped; adv_weight capped at 5 (v3: except DY tau_h, see below).
+  v2: every MC process weighted in pT to its own 2024 prediction. data/MC in tau pT: 0.86 (30-35 GeV) rising to 1.3-1.85 above 50 GeV
+      (the real Run 2 training mix agrees within ~10 %). Kept for reference.
+  v3 (RECOMMENDED): v2 + DY tau_h pT shape taken from data (data minus the other processes), the role of the embedded sample in Run 2.
+      Only the DY tau_h weights change; data/MC in tau pT = 1.00 in all bins. DY tau_h weights: mean 1.0, 99 % < 3.7, max 12.9.
+      Remaining data/MC differences (as in Run 2): D_jet ~1.1 falling to ~0.8 at the top, |eta| > 1.9 +10-24 %.
+
+mu-tau_h data/MC dataset: v1 / v2 / v3 compared with Run 2
+                               | v1 (1 Dec)                   | v2 (2 Dec)                | v3 (3 Dec, RECOMMENDED)        | Run 2 (2018, reference)
+  -----------------------------+------------------------------+---------------------------+--------------------------------+-------------------------
+  Status                       | preliminary                  | reference only            | use this                       | -
+  Size                         | 116,293                      | 187,500                   | 187,500                        | 187,500
+  trainval / evaluate          | 69,776 / 46,517              | 112,500 / 75,000          | 112,500 / 75,000               | 112,500 / 75,000
+  Mix per 100 (*)              | 50/34.2/2.8/6.6/4.4/0.9/1.1  | 50/36/2/5/5/1/1           | 50/36/2/5/5/1/1                | 50/36/2/5/5/1/1
+  tau_h purity of MC part      | 0.74                         | 0.76                      | 0.76                           | 0.76 (paper)
+  Genuine tau_h pT shape from  | DY MC                        | DY MC                     | data (data - other processes)  | data (embedded sample)
+  QCD                          | data - other MC              | loose sim. x expectation  | as v2                          | loose sim. x expectation
+  QCD mean pT                  | 72 GeV                       | 38 GeV                    | 38 GeV                         | 42 GeV
+  W simulated events           | 8.8k (1 sample)              | 21.7k (2 samples)         | 21.7k (2 samples)              | -
+  Negative MC weights          | kept (19% in DY mu)          | dropped                   | dropped                        | -
+  Max weight                   | 11                           | 5                         | 5 (DY tau: 12.9, p99 3.7)      | ~2.3
+  dataset_id 3-6               | W/QCD/ttjet/DYmu (!)         | DYmu/ttjet/W/QCD          | DYmu/ttjet/W/QCD               | DYmu/ttjet/W/QCD
+  data/MC tau pT               | ~1 (QCD absorbs it)          | 0.86 -> 1.85              | 1.00 every bin                 | 0.88-1.04
+  data/MC decay mode           | within 5%                    | within 2%                 | within 1%                      | -
+  data/MC |eta|                | within 15%                   | ~1, >1.9: +10-23%         | ~1, >1.9: +10-24%              | similar (**)
+  data/MC D_jet                | 1.15 -> 0.9                  | 1.1 -> 0.8                | 1.1 -> 0.77                    | similar (**)
+  data/MC D_e, D_mu            | within stat.                 | within stat.              | within stat.                   | -
+  (*) data / DY tau_h / tt tau_h / W jets / QCD jets / tt jets / DY mu.  (!) not the Run 2 DataMixer.h order.
+  Run 2 column: size, mix and pT from the actual Run 2 training mix (AdvTraining); (**) from the Run 2 inputs (skims x pT weights), indicative.
+  v1 -> v2: QCD as in the paper, Run 2 mix and size, no negative weights, Run 2 dataset_id order.  v2 -> v3: genuine tau_h pT shape from data.
