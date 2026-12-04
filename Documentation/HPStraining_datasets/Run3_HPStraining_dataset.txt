@@ -95,3 +95,22 @@ Comparison of the versions with Run 2
   Largest weight         | 11                  | 5                  | 5 (DY -> tau tau: 13)  | ~2
   dataset_id numbering   | own                 | Run 2              | Run 2                  | Run 2
   (*) data / DY tau tau / ttbar tau / W + jets / QCD / ttbar jets / DY mu mu
+
+
+
+Phase 2 (more files of existing samples; in production, not yet in the training set above)
+  No new samples: 24 of the 141 samples get their remaining files.
+                  Files      Events
+    Phase 1      22,941       974 M
+    Phase 2     128,089     5,231 M   (about 5.4 x phase 1)
+
+  Group       Samples with phase-2 files            Events, phase 1 -> after phase 2
+    TT          TTtoLNu2Q, TTto2L2Nu                   351 M ->   954 M
+    TT_had      TTto4Q                                  50 M ->   475 M
+    DY_tautau   DYto2Tau M-10to50, M-50to120           190 M ->   833 M
+    DY_ee       DYto2E-2Jets                            65 M ->   486 M
+    DY_mumu     DYto2Mu-2Jets 0J, 1J, 2J                65 M -> 1,152 M
+    W           WtoLNu-4Jets 1J-4J                      71 M ->   942 M
+    QCD         QCD-4Jets HT-binned (11 bins)           62 M -> 1,157 M
+  Phase 1 = a 2018-sized subset of each large sample (2018 statistics), so training could start early; phase 2 = the rest.
+  Small samples (DYto2Tau M > 120, Higgs, QCD_PT flat, Z'->ee, W'->tau nu) were taken completely in phase 1, so they have no phase 2.
