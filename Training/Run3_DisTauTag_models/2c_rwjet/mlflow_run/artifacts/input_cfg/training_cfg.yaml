@@ -1,0 +1,882 @@
+CellObjectType:
+- PfCand
+Features_all:
+  PfCand:
+  - pfCand_valid:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - categorical
+  - pfCand_pt:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 250.0
+  - pfCand_eta:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - -3.0
+    - 3.0
+  - pfCand_phi:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - -3.141592653589793
+    - 3.141592653589793
+  - pfCand_log_pt:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - pfCand_log_pt: log(pfCand_pt)
+    - linear
+    - -4.0
+    - 7.0
+  - pfCand_log_E:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - pfCand_log_E: log(sqrt(pfCand_mass**2 + pfCand_pt**2 * cosh(pfCand_eta)**2))
+    - linear
+    - -4.0
+    - 7.0
+  - pfCand_charge:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - categorical
+  - pfCand_puppiWeight:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - no_scaling
+  - pfCand_puppiWeightNoLep:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - no_scaling
+  - pfCand_lostInnerHits:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - -1
+    - 5
+  - pfCand_nPixelHits:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0
+    - 10
+  - pfCand_nHits:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0
+    - 30
+  - pfCand_hasTrackDetails:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)
+    - null
+    - categorical
+  - pfCand_dxy:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)
+    - null
+    - normal
+    - -5
+    - 5
+  - pfCand_dxy_sig:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)
+    - pfCand_dxy_sig: pfCand_dxy/pfCand_dxy_error
+    - normal
+    - -5
+    - 5
+  - pfCand_dz:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)
+    - null
+    - normal
+    - -5
+    - 5
+  - pfCand_dz_sig:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)
+    - pfCand_dz_sig: pfCand_dz/pfCand_dz_error
+    - normal
+    - -5
+    - 5
+  - pfCand_chi2_ndof:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)  & (pfCand_track_ndof
+      > 0)
+    - pfCand_chi2_ndof: pfCand_track_chi2/pfCand_track_ndof
+    - normal
+    - -5
+    - 5
+  - pfCand_ndof:
+    - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)  & (pfCand_track_ndof
+      > 0)
+    - pfCand_ndof: pfCand_track_ndof
+    - normal
+    - -5
+    - 5
+  - pfCand_caloFraction:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 2.0
+  - pfCand_hcalFraction:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 1.0
+  - pfCand_rawCaloFraction:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 2.6
+  - pfCand_rawHcalFraction:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 1.0
+  - pfCand_particleType:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 9.0
+  - pfCand_pvAssociationQuality:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 9.0
+  - pfCand_fromPV:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - null
+    - linear
+    - 0.0
+    - 5.0
+  - pfCand_deta:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - pfCand_ele_deta: pfCand_eta - jet_eta
+    - no_scaling
+  - pfCand_dphi:
+    - (jet_index >= 0) & (pfCand_index >= 0)
+    - pfCand_ele_dphi: pfCand_phi - jet_phi
+    - no_scaling
+Features_disable:
+  PfCand:
+  - pfCand_pt
+GlobalVariables:
+- jet_pt
+- jet_eta
+- Lrel
+- Lxy
+- Lz
+Scaling_setup:
+  cone_definition: null
+  cone_selection:
+    PfCand:
+      cone_types:
+      - null
+      var_names:
+        eta: pfCand_eta
+        phi: pfCand_phi
+  file_path: /eos/user/p/ppalit4/Exotic/displacetauml/Run3_2024_v2/step3_mix/*.root
+  file_range: -1
+  log_step: 5
+  output_json_folder: /eos/user/p/ppalit4/Exotic/displacetauml/Run3_2024_v2/scaling_json
+  selection:
+  - -3.141592653589793
+  - 3.141592653589793
+  - jet_index >= 0
+  - (jet_index >= 0) & (pfCand_index >= 0)
+  - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)
+  - (jet_index >= 0) & (pfCand_index >= 0) & (pfCand_hasTrackDetails == 1)  & (pfCand_track_ndof
+    > 0)
+  tree_name: taus
+  version: DisTauTag_run3_v2
+SequenceLength:
+  PfCand: 50
+Setup:
+  class_scheme: 2class_run2
+  dataloader_core: TauMLTools/Training/interface/DataLoaderDisTauTag_v2_main.h
+  debug: false
+  get_pu_jets: false
+  include_mismatched: false
+  input_dir: /eos/user/p/ppalit4/Exotic/displacetauml/Run3_2024_v2/step3_mix/
+  input_type: ROOT
+  jet_group_ids:
+  - '12078546840587305325'
+  - '1380313643085820841'
+  - '15032359452808685743'
+  - '15211630958234965096'
+  - '16899271981584862551'
+  - '17046018470297277419'
+  - '17254090857490959574'
+  - '1779268896976472869'
+  - '335508423379474533'
+  - '3527512270024784430'
+  - '5118648802044864276'
+  - '553632282505062240'
+  - '5614752407421258311'
+  - '8218802409107718446'
+  max_dr: 0.5
+  n_globals: 5
+  n_tau: 300
+  n_threads: 1
+  output_classes: 2
+  pf_jet_daughters_only: true
+  promtau_group_ids:
+  - none
+  prop_y_glob: false
+  recompute_jet_type: true
+  reweight_target: jet
+  save_weights: true
+  spectrum_to_reweight: /afs/cern.ch/work/p/ppalit/public/displacedtauML/TauMLTools_Run3/step4_spectrum_2c_run2recipe/spectrum_2c_run2recipe.root
+  take_all_taus: false
+  tau_group_ids:
+  - '11446535976467016668'
+  tau_types_names:
+    '0': jet
+    '1': tau
+  train_with_weights: true
+  weight_thr: 1000
+  xaxis_list:
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    - 1.9
+    - 2.0
+    - 2.1
+    - 2.4
+  - - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.5
+    - 1.9
+    - 2.4
+  - - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.5
+    - 1.9
+    - 2.4
+  - - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.5
+    - 1.9
+    - 2.4
+  - - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.5
+    - 1.9
+    - 2.4
+  - - 0.0
+    - 0.3
+    - 0.6
+    - 0.9
+    - 1.2
+    - 1.5
+    - 1.8
+    - 2.4
+  - - 0.0
+    - 0.3
+    - 0.6
+    - 0.9
+    - 1.2
+    - 1.5
+    - 1.8
+    - 2.4
+  - - 0.0
+    - 0.3
+    - 0.6
+    - 0.9
+    - 1.2
+    - 1.5
+    - 1.8
+    - 2.4
+  xmax: 2.4
+  xmin: 0
+  yaxis:
+  - 20.0
+  - 30.0
+  - 40.0
+  - 50.0
+  - 60.0
+  - 70.0
+  - 80.0
+  - 90.0
+  - 100.0
+  - 110.0
+  - 120.0
+  - 130.0
+  - 140.0
+  - 150.0
+  - 160.0
+  - 170.0
+  - 180.0
+  - 190.0
+  - 200.0
+  - 250.0
+  - 300.0
+  - 350.0
+  - 400.0
+  - 450.0
+  - 500.0
+  - 600.0
+  - 700.0
+  - 1000.0
+SetupBaseNN:
+  clipnorm: 0.0
+  epoch: 0
+  learning_rate: 0.001
+  loss: binary_crossentropy
+  lr_schedule: none
+  max_queue_size: 10
+  model_name: TauJetTag
+  model_type: ParticleNet
+  n_batches: -1
+  n_batches_log: 100
+  n_batches_val: -1
+  n_epochs: 10
+  n_load_workers: 6
+  optimizer: nadam
+  steps_per_epoch: 33700
+  validation_split: 0.2
+  warmup_steps: 5000
+  weight_decay: 0.01
+SetupParT:
+  dropout_rate: 0.1
+  embed_dims:
+  - 128
+  - 512
+  - 128
+  ffn_ratio: 4
+  num_cls_layers: 2
+  num_heads: 8
+  num_layers: 8
+  pair_displacement: true
+  pair_embed_dims:
+  - 64
+  - 64
+  - 64
+SetupParticleNet:
+  conv_params:
+  - - 9
+    - - 32
+      - 32
+      - 32
+  - - 9
+    - - 64
+      - 64
+      - 64
+  - - 9
+    - - 128
+      - 128
+      - 128
+  conv_pooling: average
+  dense_params:
+  - 128
+  dropout_rate: 0.1
+  preprocess_hidden_l: 2
+  preprocess_mode: pad_conv
+  preprocess_out: 30
+  use_input_grids:
+  - PfCand
+input_map:
+  PfCand:
+    pfCand_caloFraction: 18
+    pfCand_charge: 5
+    pfCand_chi2_ndof: 16
+    pfCand_deta: 25
+    pfCand_dphi: 26
+    pfCand_dxy: 12
+    pfCand_dxy_sig: 13
+    pfCand_dz: 14
+    pfCand_dz_sig: 15
+    pfCand_eta: 1
+    pfCand_fromPV: 24
+    pfCand_hasTrackDetails: 11
+    pfCand_hcalFraction: 19
+    pfCand_log_E: 4
+    pfCand_log_pt: 3
+    pfCand_lostInnerHits: 8
+    pfCand_nHits: 10
+    pfCand_nPixelHits: 9
+    pfCand_ndof: 17
+    pfCand_particleType: 22
+    pfCand_phi: 2
+    pfCand_puppiWeight: 6
+    pfCand_puppiWeightNoLep: 7
+    pfCand_pvAssociationQuality: 23
+    pfCand_rawCaloFraction: 20
+    pfCand_rawHcalFraction: 21
+    pfCand_valid: 0
+n_features:
+  PfCand: 27
