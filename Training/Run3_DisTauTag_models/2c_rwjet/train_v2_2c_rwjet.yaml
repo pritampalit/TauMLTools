@@ -1,0 +1,23 @@
+defaults:
+  #- ../../configs@_global_.training_cfg: trainingDisTauTag_v2
+  - ../../configs@_global_.training_cfg: trainingDisTauTag_2c_rwjet # 2026-11-29
+  - _self_
+
+# mlflow
+path_to_mlflow: mlruns
+experiment_name: ???
+
+# setup
+#scaling_cfg: ../../configs/scaling_params_vDisTauTag_v2.json # for DataLoader initialisation
+#scaling_cfg: ../../configs/scaling_params_vDisTauTag_multi_v2_final.json # Run 2
+#scaling_cfg: ../../configs/scaling_params_vDisTauTag_run3_v1_final.json # Run 3 v1 (2026-11-02)
+scaling_cfg: ../../configs/scaling_params_vDisTauTag_run3_v2_final.json # Run 3 v2 (2026-11-11): all 30 v2 files, dz/dz_sig NaN-safe
+gpu_cfg:
+  gpu_mem  : 7 # in Gb
+  gpu_index: 0
+
+# Run 3 (2026-11-03): path to a previous SavedModel (.tf dir) to start from, null = random init
+init_weights: null
+
+# logs
+log_suffix: 2c_rwjet # 2026-11-29
