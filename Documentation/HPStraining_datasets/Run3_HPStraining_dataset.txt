@@ -6,6 +6,11 @@ xrootd   : root://eoscms.cern.ch//eos/cms/store/group/phys_tau/ppalit/Run3_sampl
 MC       : RunIII2024Summer24MiniAODv6, 13.6 TeV, TauTuple format (tree "taus", one entry per tau candidate)
 Split    : by event number: evt % 20 = 0-15 training, 16 validation, 17-19 evaluation (never used in training)
 
+PHASE 1 TRAINING DATA
+=====================
+  Production: 141 samples, a 2018-sized subset of each large sample (22,941 ntuples, 974 M events), so training could start early.
+  After shuffle-merge: 76,279,545 candidates (train 61,018,246 | val 3,813,763 | test 11,447,536).
+
 Training     ShuffleMergeSpectral/train/   1600 files   61,018,246 candidates
 Validation   ShuffleMergeSpectral/val/     1600 files    3,813,763 candidates
   141 samples mixed (ttbar, DY, W+jets, QCD, H->tautau, Z'->ee, W'->taunu).
@@ -35,26 +40,45 @@ Other
   ShuffleMergeSpectral/hashes/    which sample each candidate came from (dataset_id, dataset_group_id)
   ShuffleMergeSpectral/entries/   number of candidates per file
 
-Combined phase 1 + phase 2 training set (2.5x more candidates, more high-pT taus, electrons and muons)
-  ShuffleMergeSpectral_phase1and2/{train,val,test}/   6000 files each, same format, split and 1:1:1:1 class mix as above
+PHASE 2 TRAINING DATA (combined phase 1 + phase 2)
+==================================================
+  Production is finished and phase 2 is in the combined set below. Phase 2 = the remaining files of the 24 large samples
+  (no new samples) + a new high-mass W -> l nu sample for more high-pT taus. Small samples (DYto2Tau M > 120, Higgs, QCD_PT
+  flat, Z'->ee, W'->tau nu) were taken completely in phase 1.
+
+  Original ntuples used                 Ntuples      Events
+    Phase 1                               22,940       974 M
+    Phase 2 (24 samples)                 128,034     5,231 M
+    High-mass W (WtoLNu-4Jets_MLNu-*, 7)    6,127       149 M
+    Total (148 samples, 10 groups)       157,101     6,354 M
+    56 ntuples whose MiniAOD could not be read were skipped (55 phase 2, 1 phase 1, almost all DYto2Mu-2Jets_2J);
+    the event counts include them.
+
+  Events per group, phase 1 -> after phase 2 (without high-mass W)
+    TT          TTtoLNu2Q, TTto2L2Nu                   351 M ->   954 M
+    TT_had      TTto4Q                                  50 M ->   475 M
+    DY_tautau   DYto2Tau M-10to50, M-50to120           190 M ->   833 M
+    DY_ee       DYto2E-2Jets                            65 M ->   486 M
+    DY_mumu     DYto2Mu-2Jets 0J, 1J, 2J                65 M -> 1,152 M
+    W           WtoLNu-4Jets 1J-4J                      71 M ->   942 M   (+ 149 M high-mass W)
+    QCD         QCD-4Jets HT-binned (11 bins)           62 M -> 1,157 M
+
+  After shuffle-merge: 194,511,331 candidates, 2.5 x phase 1
+    ShuffleMergeSpectral_phase1and2/{train,val,test}/   6000 files each, same format, split and 1:1:1:1 class mix as phase 1
     Training     155,594,850 candidates (e 38.9 M | mu 38.8 M | tau 39.0 M | jet 39.0 M), 882 GB
     Validation     9,729,244 candidates, 57 GB
     Test          29,187,237 candidates (held-out part of the mix, only for overfitting checks), 164 GB
-  Inputs: the phase 1 samples above + phase 2 2024 samples + high-mass W -> l nu (WtoLNu-4Jets_MLNu-*), 148 samples, same 10 groups.
   Training candidates per sample group:
     TT          64,609,380      QCD          20,869,947      DY_tautau     8,233,607      Higgs          3,033,905
     W           26,259,726      DY_mumu      18,978,932      DY_ee         6,954,986      TT_had         6,470,588
     Wprime_tau     169,506      Zprime_e         14,273
   Fraction of candidates with pT > 500 GeV (phase 1 -> combined): tau 0.51 % -> 0.56 %, jet 0.27 % -> 0.40 %,
     e 0.04 % -> 0.41 %, mu 0.03 % -> 0.26 %.
-  Validation (TauMLTools Production/scripts/validation_tool.py, 100 chunks per split, chi2 test vs the first chunk):
-    class balance and the eta distributions agree between chunks; pT distributions agree as well as or better than in
-    phase 1; the share of each sample group varies between chunks (e.g. DY_tautau 5.3 % +- 23 %), as in phase 1, because
-    each file is built from a subset of the input ntuples - mix files when reading. (sampleType has a single bin, its
-    p-value of 0 is an artefact of the test.)
   ShuffleMergeSpectral_phase1and2/hashes/    which sample each candidate came from (dataset_id, dataset_group_id)
   ShuffleMergeSpectral_phase1and2/entries/   number of candidates per file
 
+DATA-MC ALIGNMENT DATA FOR RUN 3
+================================
 mu-tau_h data/MC dataset (for domain adaptation, built as in the paper, Sec. 5.3)
   /eos/cms/store/group/phys_tau/ppalit/Run3_samples/MuTau_adversarial_v1/   (preliminary)
   /eos/cms/store/group/phys_tau/ppalit/Run3_samples/MuTau_adversarial_v2/   (reference)
@@ -115,22 +139,3 @@ Comparison of the versions with Run 2
   Largest weight         | 11                  | 5                  | 5 (DY -> tau tau: 13)  | ~2
   dataset_id numbering   | own                 | Run 2              | Run 2                  | Run 2
   (*) data / DY tau tau / ttbar tau / W + jets / QCD / ttbar jets / DY mu mu
-
-
-
-Phase 2 (more files of existing samples; in production, not yet in the training set above)
-  No new samples: 24 of the 141 samples get their remaining files.
-                  Files      Events
-    Phase 1      22,941       974 M
-    Phase 2     128,089     5,231 M   (about 5.4 x phase 1)
-
-  Group       Samples with phase-2 files            Events, phase 1 -> after phase 2
-    TT          TTtoLNu2Q, TTto2L2Nu                   351 M ->   954 M
-    TT_had      TTto4Q                                  50 M ->   475 M
-    DY_tautau   DYto2Tau M-10to50, M-50to120           190 M ->   833 M
-    DY_ee       DYto2E-2Jets                            65 M ->   486 M
-    DY_mumu     DYto2Mu-2Jets 0J, 1J, 2J                65 M -> 1,152 M
-    W           WtoLNu-4Jets 1J-4J                      71 M ->   942 M
-    QCD         QCD-4Jets HT-binned (11 bins)           62 M -> 1,157 M
-  Phase 1 = a 2018-sized subset of each large sample (2018 statistics), so training could start early; phase 2 = the rest.
-  Small samples (DYto2Tau M > 120, Higgs, QCD_PT flat, Z'->ee, W'->tau nu) were taken completely in phase 1, so they have no phase 2.
