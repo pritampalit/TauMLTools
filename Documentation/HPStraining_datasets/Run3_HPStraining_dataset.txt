@@ -35,6 +35,26 @@ Other
   ShuffleMergeSpectral/hashes/    which sample each candidate came from (dataset_id, dataset_group_id)
   ShuffleMergeSpectral/entries/   number of candidates per file
 
+Combined phase 1 + phase 2 training set (2.5x more candidates, more high-pT taus, electrons and muons)
+  ShuffleMergeSpectral_phase1and2/{train,val,test}/   6000 files each, same format, split and 1:1:1:1 class mix as above
+    Training     155,594,850 candidates (e 38.9 M | mu 38.8 M | tau 39.0 M | jet 39.0 M), 882 GB
+    Validation     9,729,244 candidates, 57 GB
+    Test          29,187,237 candidates (held-out part of the mix, only for overfitting checks), 164 GB
+  Inputs: the phase 1 samples above + phase 2 2024 samples + high-mass W -> l nu (WtoLNu-4Jets_MLNu-*), 148 samples, same 10 groups.
+  Training candidates per sample group:
+    TT          64,609,380      QCD          20,869,947      DY_tautau     8,233,607      Higgs          3,033,905
+    W           26,259,726      DY_mumu      18,978,932      DY_ee         6,954,986      TT_had         6,470,588
+    Wprime_tau     169,506      Zprime_e         14,273
+  Fraction of candidates with pT > 500 GeV (phase 1 -> combined): tau 0.51 % -> 0.56 %, jet 0.27 % -> 0.40 %,
+    e 0.04 % -> 0.41 %, mu 0.03 % -> 0.26 %.
+  Validation (TauMLTools Production/scripts/validation_tool.py, 100 chunks per split, chi2 test vs the first chunk):
+    class balance and the eta distributions agree between chunks; pT distributions agree as well as or better than in
+    phase 1; the share of each sample group varies between chunks (e.g. DY_tautau 5.3 % +- 23 %), as in phase 1, because
+    each file is built from a subset of the input ntuples - mix files when reading. (sampleType has a single bin, its
+    p-value of 0 is an artefact of the test.)
+  ShuffleMergeSpectral_phase1and2/hashes/    which sample each candidate came from (dataset_id, dataset_group_id)
+  ShuffleMergeSpectral_phase1and2/entries/   number of candidates per file
+
 mu-tau_h data/MC dataset (for domain adaptation, built as in the paper, Sec. 5.3)
   /eos/cms/store/group/phys_tau/ppalit/Run3_samples/MuTau_adversarial_v1/   (preliminary)
   /eos/cms/store/group/phys_tau/ppalit/Run3_samples/MuTau_adversarial_v2/   (reference)
